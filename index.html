@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131820">
+  <title>The Theater</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theater.js" defer></script>
+</head>
+<body data-scene="light">
+  <main class="theater" aria-label="The Theater">
+    <canvas class="stage-surround" id="stage-surround" aria-hidden="true"></canvas>
+    <div class="stage">
+      <img class="scenery" id="scenery" src="media/fondoblanco.jpg" alt="">
+      <video class="stage-film" id="stage-film" muted playsinline preload="auto"
+             src="media/vid1.mp4" loop aria-hidden="true"></video>
+
+      <video class="stage-film curtain-film" id="curtain-film" muted playsinline preload="auto"
+             src="media/vid2.mp4" aria-hidden="true"></video>
+
+      <div class="cast" aria-hidden="true">
+        <img class="performer" src="media/photo1.png" alt="">
+        <img class="performer performer--coat" src="media/photo2.png" alt="">
+        <img class="performer is-onstage" src="media/photo3.png" alt="">
+        <img class="performer" src="media/photo7.png" alt="">
+        <img class="performer" src="media/photo8.png" alt="">
+        <img class="performer performer--narrow" src="media/photo9.png" alt="">
+        <img class="performer" src="media/photo10.png" alt="">
+        <img class="performer performer--seated" src="media/photo11.png" alt="">
+      </div>
+
+      <div class="navigation" id="stage-navigation">
+        <button class="hotspot" id="crest" type="button" aria-label="Pasar al escenario dorado"
+                style="--x: 50%; --y: 8%; --w: 12%; --h: 11%"></button>
+        <button class="hotspot" id="profile-button" type="button" aria-haspopup="dialog"
+                aria-controls="profile" aria-label="Abrir la ficha de Nico"
+                style="--x: 49.5%; --y: 61.5%; --w: 14.5%; --h: 57%"></button>
+        <div id="light-hotspots">
+          <button class="hotspot" type="button" aria-label="Manchas de pintura de la izquierda"
+                  data-photo="4" style="--x: 25.8%; --y: 74%; --w: 9%; --h: 14%"></button>
+          <button class="hotspot" type="button" aria-label="Bote de pintura"
+                  data-photo="5" style="--x: 67.5%; --y: 90%; --w: 7%; --h: 8%"></button>
+          <button class="hotspot" type="button" aria-label="Manchas de pintura de la derecha"
+                  data-photo="6" style="--x: 75.1%; --y: 77.7%; --w: 8%; --h: 13%"></button>
+        </div>
+
+        <div id="dark-hotspots" hidden>
+          <button class="hotspot" type="button" aria-label="Lámpara caída a la izquierda"
+                  data-photo="12" style="--x: 35.6%; --y: 83.3%; --w: 10%; --h: 15%"></button>
+          <button class="hotspot" type="button" aria-label="Globos de la izquierda"
+                  data-photo="14" style="--x: 28%; --y: 79.5%; --w: 7%; --h: 9%"></button>
+          <button class="hotspot" type="button" aria-label="Lámpara caída a la derecha"
+                  data-photo="13" style="--x: 62.9%; --y: 77.3%; --w: 10%; --h: 11%"></button>
+          <button class="hotspot" type="button" aria-label="Globos de la derecha"
+                  data-photo="15" style="--x: 69.8%; --y: 82%; --w: 10%; --h: 10%"></button>
+          <button class="hotspot" type="button" aria-label="Foco de la izquierda"
+                  data-photo="16" style="--x: 36.2%; --y: 33%; --w: 8%; --h: 10%"></button>
+          <button class="hotspot" type="button" aria-label="Bola de espejos"
+                  data-photo="backstage" style="--x: 49%; --y: 27%; --w: 6%; --h: 8%"></button>
+        </div>
+      </div>
+    </div>
+    <div class="lighting-rig" id="lighting-rig">
+      <button class="fresnel fresnel--brand" id="about-button" type="button" aria-haspopup="dialog"
+              aria-controls="about" aria-label="Sobre Charles Jeffrey Loverboy">
+        <img src="media/fresnel-logo.png" width="1536" height="1024" alt="">
+      </button>
+      <button class="fresnel fresnel--rear" type="button" data-photo="backstage" aria-haspopup="dialog"
+              aria-controls="gallery" aria-label="Abrir el tocador desde el foco derecho">
+        <img src="media/fresnel-rear.png" width="1028" height="1530" alt="">
+      </button>
+    </div>
+  </main>
+
+  <dialog class="gallery" id="gallery" aria-label="Imagen del escenario">
+    <div class="gallery-frame">
+      <div class="gallery-opening">
+        <img class="gallery-media" id="gallery-image" alt="">
+        <video class="gallery-media" id="gallery-film" muted playsinline loop hidden></video>
+        <div class="backstage-props" role="group" aria-label="Objetos del tocador">
+          <div class="backstage-prop-plane">
+            <div class="backstage-prop" style="--x: 20.7386%; --y: 40.1515%; --w: 19.1761%; --h: 45.8333%; --hit: polygon(26% 27%, 22% 12%, 61% 4%, 82% 4%, 86% 22%, 96% 28%, 86% 43%, 96% 78%, 75% 82%, 51% 99%, 19% 93%, 12% 61%, 17% 48%, 3% 39%, 19% 33%)">
+              <button type="button" class="backstage-prop-hit" aria-label="Máquina de coser" aria-pressed="false" aria-description="Nico loves mixing Loverboy and thrifted"></button>
+              <img src="media/tocador-maquina-de-coser.png" width="540" height="726" alt="" draggable="false">
+            </div>
+            <div class="backstage-prop" style="--x: 46.6974%; --y: 44.4444%; --w: 15.1278%; --h: 12.9419%; --hit: polygon(5% 88%, 7% 56%, 17% 31%, 35% 12%, 54% 5%, 68% 12%, 81% 30%, 86% 41%, 94% 46%, 88% 55%, 56% 80%, 48% 84%, 16% 91%)">
+              <button type="button" class="backstage-prop-hit" aria-label="Abanico" aria-pressed="false" aria-description="They favourite book is My Year of Rest and Relaxation"></button>
+              <img src="media/tocador-abanico.png" width="426" height="205" alt="" draggable="false">
+            </div>
+            <div class="backstage-prop" style="--x: 57.3509%; --y: 52.399%; --w: 8.9489%; --h: 10.0379%; --hit: polygon(7% 26%, 39% 11%, 91% 55%, 90% 68%, 55% 75%, 8% 40%)">
+              <button type="button" class="backstage-prop-hit" aria-label="Teléfono" aria-pressed="false" aria-description="Nico's favourite: Club kid, POSE, Ru Paul's Drag Race, Madonna's American Life"></button>
+              <img src="media/tocador-telefono.png" width="252" height="159" alt="" draggable="false">
+            </div>
+            <div class="backstage-prop" style="--x: 63.2102%; --y: 68.4975%; --w: 9.233%; --h: 16.7298%; --hit: ellipse(41% 41% at 55% 54%)">
+              <button type="button" class="backstage-prop-hit" aria-label="Bola de espejos" aria-pressed="false" aria-description="they enjoy going to friends' gallery openings and underground club nights"></button>
+              <img src="media/tocador-bola-de-espejos.png" width="260" height="265" alt="" draggable="false">
+            </div>
+            <div class="backstage-prop" style="--x: 32.4574%; --y: 75.1263%; --w: 24.6804%; --h: 22.7273%; --hit: polygon(2% 55%, 11% 33%, 31% 17%, 61% 6%, 81% 10%, 95% 22%, 96% 48%, 85% 65%, 65% 77%, 47% 91%, 22% 97%, 11% 89%, 11% 78%, 28% 62%, 9% 67%)">
+              <button type="button" class="backstage-prop-hit" aria-label="Paleta y pinceles" aria-pressed="false" aria-description="They love M&amp;S vegan protein shakes and margaritas"></button>
+              <img src="media/tocador-paleta.png" width="695" height="360" alt="" draggable="false">
+            </div>
+            <div class="backstage-prop" style="--x: 37.8196%; --y: 61.9949%; --w: 24.6804%; --h: 13.952%; --hit: polygon(4% 12%, 43% 13%, 67% 26%, 96% 44%, 97% 62%, 80% 73%, 79% 94%, 54% 91%, 27% 68%, 4% 40%)">
+              <button type="button" class="backstage-prop-hit" aria-label="Mazas de malabares" aria-pressed="false" aria-description="Nico dislikes when they will take over the family circus"></button>
+              <img src="media/tocador-mazas.png" width="695" height="221" alt="" draggable="false">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="backstage-note" id="backstage-note" lang="en" aria-hidden="true" hidden>
+      <span class="backstage-note-typed"></span><span class="backstage-note-pending"></span>
+    </p>
+    <button class="gallery-back" id="gallery-back" type="button" aria-label="Volver al escenario">
+      <span aria-hidden="true">←</span>
+    </button>
+  </dialog>
+  <dialog class="about" id="about" aria-labelledby="about-title">
+    <article class="about-content" lang="en">
+      <div class="about-brand">
+        <h1 class="about-title" id="about-title">
+          <img src="media/loverboy-logo.png" width="480" height="83" alt="Charles Jeffrey Loverboy">
+        </h1>
+        <p class="about-intro">brings the freedom of dressing up for a queer club night into everyday fashion.</p>
+
+        <div class="brand-diagram" role="group" aria-label="Brand definition">
+          <div class="diagram-row" style="--step: 0">
+            <div class="diagram-node diagram-node--strong">Scottish heritage</div>
+            <div class="diagram-node diagram-node--strong">London queer club culture</div>
+          </div>
+          <div class="diagram-link diagram-link--parallel" style="--step: 1" aria-hidden="true"></div>
+          <div class="diagram-row" style="--step: 2">
+            <div class="diagram-node diagram-node--pill">Tartan &amp; tailoring</div>
+            <div class="diagram-node diagram-node--pill">DIY styling and performance</div>
+          </div>
+          <div class="diagram-link diagram-link--join" style="--step: 3" aria-hidden="true"><span></span></div>
+          <div class="diagram-row diagram-row--center" style="--step: 4">
+            <div class="diagram-node diagram-node--strong">Bringing the freedom of dressing up into everyday fashion</div>
+          </div>
+          <div class="diagram-link diagram-link--join diagram-link--split" style="--step: 5" aria-hidden="true"><span></span></div>
+          <div class="diagram-row" style="--step: 6">
+            <div class="diagram-node diagram-node--pill">Product design</div>
+            <div class="diagram-node diagram-node--pill">Brand experience</div>
+          </div>
+          <div class="diagram-link diagram-link--join" style="--step: 7" aria-hidden="true"><span></span></div>
+          <div class="diagram-row diagram-row--center" style="--step: 8">
+            <div class="diagram-node">Music, dance &amp; costume bring the club night into the runway</div>
+          </div>
+          <div class="diagram-link diagram-link--center" style="--step: 9" aria-hidden="true"></div>
+          <div class="diagram-row diagram-row--center" style="--step: 10">
+            <div class="diagram-node diagram-node--pill diagram-node--label">Brand promise</div>
+          </div>
+          <div class="diagram-link diagram-link--center" style="--step: 11" aria-hidden="true"></div>
+          <div class="diagram-row diagram-row--center" style="--step: 12">
+            <div class="diagram-node diagram-node--strong">Express your individuality &amp; feel part of the creative community</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="audience-profile" aria-labelledby="audience-title">
+        <h2 class="audience-title" id="audience-title">
+          <button class="audience-toggle" id="audience-toggle" type="button"
+                  aria-expanded="false" aria-controls="audience-details">USER PERSONA</button>
+        </h2>
+
+        <div class="audience-details" id="audience-details" hidden>
+          <header class="audience-heading">
+            <h3>Alex Morgan</h3>
+            <p class="audience-facts">26 years old · Non-binary (they/them) · East London, UK · Graphic designer.</p>
+            <p>Alex designs gig posters and photographs friends’ club nights. Most days, they wear vintage denim and the same faded black coat. Their red LOVERBOY ears beanie has become a signature piece. It’s what friends look for when they’re trying to spot Alex in a crowd.</p>
+          </header>
+  
+          <div class="audience-background">
+            <h3>Background</h3>
+            <div class="audience-grid">
+              <section class="audience-card">
+                <h4>Personal Characteristics</h4>
+                <ul>
+                  <li>Notices small design details, from a crooked seam to an unexpected colour pairing.</li>
+                  <li>Experiments with shape and proportion and dresses across gender categories.</li>
+                  <li>Often swaps or lends favourite pieces to friends before a night out.</li>
+                </ul>
+              </section>
+              <section class="audience-card">
+                <h4>Hobbies and Interests</h4>
+                <ul>
+                  <li>Photographing London’s queer club scene on film.</li>
+                  <li>Screen-printing gig posters and trading zines with other designers.</li>
+                  <li>Reworking charity-shop finds with friends.</li>
+                </ul>
+              </section>
+              <section class="audience-card">
+                <h4>Goals</h4>
+                <ul>
+                  <li><strong>Primary goals.</strong> Build a wardrobe that works at the studio and on the dance floor. Choose distinctive pieces they can style in different ways and wear for years.</li>
+                  <li><strong>Motivations.</strong> Alex likes clothes that start conversations. Wearing LOVERBOY also feels personal because of the label’s connection to the queer nightlife scene they photograph.</li>
+                </ul>
+              </section>
+              <section class="audience-card">
+                <h4>Challenges</h4>
+                <ul>
+                  <li><strong>Main pain points.</strong> A limited budget makes every designer purchase count. Alex finds it difficult to judge how an oversized jumper will sit on their shoulders from a runway photo alone.</li>
+                  <li><strong>Frustrations.</strong> Product photos rarely show the same piece on different body types. Delicate knits can also catch on Alex’s camera strap while they’re shooting a gig.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+    <form method="dialog">
+      <button class="gallery-back" type="submit" aria-label="Volver al escenario">
+        <span aria-hidden="true">←</span>
+      </button>
+    </form>
+  </dialog>
+  <dialog class="profile" id="profile" aria-label="Ficha de Nico">
+    <div class="libretto">
+      <div class="libretto-pages" id="libretto-pages" lang="en">
+        <figure class="libretto-page libretto-portrait" aria-label="Portrait">
+          <img src="media/photo-user.jpg" width="576" height="1024" alt="Full-length portrait of Nico dressed in black">
+        </figure>
+
+        <section class="libretto-page" aria-labelledby="nico-concept">
+          <header class="libretto-nameplate">
+            <h1>Nico</h1>
+            <p>(they/them)</p>
+            <p>28 / Hackney, London / Theatre prop maker</p>
+          </header>
+          <div class="libretto-entry">
+            <h2 id="nico-concept">Concept</h2>
+            <p>Heir to a famous circus, Nico builds surreal props for the stage and saves their most theatrical looks for the dance floor.</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">2</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-brand" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-brand">Brand fit</h2>
+            <p>LOVERBOY’s tartan, DIY details and queer club roots feel familiar to someone who alters a blazer with the same hands that built last night’s set.</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">3</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-audience" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-audience">Audience</h2>
+            <p>Queer club kids, theatre creatives and archive-fashion lovers who trade Depop links and recognise a <em>Drag Race</em> reference mid-sentence.</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">4</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-routine" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-routine">Routine</h2>
+            <p>Snooze five alarms, feed Iggy the iguana, grab an M&amp;S vegan shake. Then it’s the prop workshop, a friend’s opening and Madonna on the Overground home.</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">5</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-desire" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-desire">Desire &amp; fear</h2>
+            <p>They want a director to call because only Nico could build the thing they’ve imagined. They dread hearing, “Oh, I know your parents.”</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">6</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-personality" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-personality">Personality</h2>
+            <p>Quick-witted, politically outspoken and fond of their own contradictions. They’ll call themselves “California sober” while ordering a second margarita.</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">7</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-appearance" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-appearance">Appearance</h2>
+            <p>Business-punk casual. A second-hand pinstripe blazer, a crooked tie and platform boots, usually with a trace of scenic paint on one cuff.</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">8</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-voice" hidden>
+          <div class="libretto-entry">
+            <h2 id="nico-voice">Voice</h2>
+            <p>Dry, chronically online and fluent in drag references. A friend asks how work went. “Spent six hours making a fake ham. She opens on Thursday.”</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">9</span>
+        </section>
+
+        <section class="libretto-page" aria-labelledby="nico-motto" hidden>
+          <div class="libretto-entry libretto-entry--motto">
+            <h2 id="nico-motto">Motto</h2>
+            <p>“I left the family circus. I kept the flair for entrances.”</p>
+          </div>
+          <span class="libretto-folio" aria-hidden="true">10</span>
+        </section>
+      </div>
+      <nav class="libretto-controls" aria-label="Páginas de la ficha">
+        <button id="profile-previous" type="button" aria-label="Página anterior" aria-controls="libretto-pages" aria-disabled="true">
+          <span aria-hidden="true">←</span>
+        </button>
+        <span id="profile-pagination" aria-live="polite" aria-atomic="true"></span>
+        <button id="profile-next" type="button" autofocus aria-label="Página siguiente" aria-controls="libretto-pages">
+          <span aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </div>
+    <form method="dialog">
+      <button class="gallery-back" type="submit" aria-label="Volver al escenario">
+        <span aria-hidden="true">←</span>
+      </button>
+    </form>
+  </dialog>
+</body>
+</html>
